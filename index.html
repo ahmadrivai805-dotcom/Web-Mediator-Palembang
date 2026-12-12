@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEDIATOR PALEMBANG - Property & Otomotif</title>
+<meta name="claude:search" content="Website MEDIATOR PALEMBANG untuk jual beli dan sewa properti, perumahan, mobil, dan kendaraan di Palembang, serta layanan dana tunai. Berisi menu layanan, keunggulan, dan formulir kontak.">
+<meta name="description" content="MEDIATOR PALEMBANG - jual, cari, dan sewa properti, perumahan, mobil, serta kendaraan di Palembang.">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #13305a;
+    --gold: #f5b82e;
+    --gold-soft: #fff4d6;
+    --text: #1d2433;
+    --muted: #5d6676;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --line: #e4e7ef;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --text: #e9edf5;
+      --muted: #a4adbd;
+      --bg: #0c1424;
+      --card: #142038;
+      --line: #22304d;
+      --gold-soft: #2a2412;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --text: #e9edf5;
+    --muted: #a4adbd;
+    --bg: #0c1424;
+    --card: #142038;
+    --line: #22304d;
+    --gold-soft: #2a2412;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(1140px, 92%); margin: 0 auto; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 2px 16px rgba(0,0,0,.15);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: .5px; }
+  .logo span { color: var(--gold); }
+  .menu { display: flex; gap: 22px; list-style: none; }
+  .menu a { font-size: .95rem; opacity: .9; transition: opacity .2s, color .2s; }
+  .menu a:hover { opacity: 1; color: var(--gold); }
+  .wa-btn {
+    background: var(--gold); color: var(--navy); font-weight: 700;
+    padding: 10px 18px; border-radius: 999px; font-size: .9rem;
+  }
+  .burger { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(245,184,46,.25), transparent 40%),
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 96px 0 110px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .tag {
+    display: inline-block; background: rgba(245,184,46,.15); color: var(--gold);
+    border: 1px solid rgba(245,184,46,.4); padding: 6px 14px; border-radius: 999px;
+    font-size: .85rem; margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.1; font-weight: 800; margin-bottom: 18px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { max-width: 600px; opacity: .85; font-size: 1.1rem; margin-bottom: 32px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 700;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--gold); color: var(--navy); box-shadow: 0 8px 24px rgba(245,184,46,.35); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,.4); color: #fff; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: -56px; position: relative; z-index: 2;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px; text-align: center; box-shadow: 0 10px 30px rgba(11,31,58,.08);
+  }
+  .stat strong { display: block; font-size: 1.7rem; color: var(--navy); }
+  :root[data-theme="dark"] .stat strong, .stat strong { color: var(--gold); }
+  .stat small { color: var(--muted); }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+  .eyebrow { color: #c48a00; font-weight: 700; font-size: .85rem; letter-spacing: 1.5px; text-transform: uppercase; }
+  .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 8px 0 12px; line-height: 1.2; }
+  .section-head p { color: var(--muted); }
+
+  .group-title {
+    display: flex; align-items: center; gap: 12px; margin: 0 0 22px;
+    font-size: 1.35rem; font-weight: 800;
+  }
+  .group-title i {
+    font-style: normal; width: 44px; height: 44px; border-radius: 12px;
+    background: var(--navy); color: var(--gold); display: grid; place-items: center; font-size: 1.3rem;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-bottom: 56px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px 24px; transition: transform .2s, box-shadow .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%;
+    background: linear-gradient(90deg, var(--gold), #ffd976);
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(11,31,58,.12); border-color: transparent; }
+  .card:hover::before { transform: scaleX(1); }
+  .card .icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--gold-soft);
+    display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; margin-bottom: 16px; }
+  .card .more { color: #c48a00; font-weight: 700; font-size: .92rem; }
+
+  /* Why us */
+  .why { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .why-item { text-align: center; padding: 10px; }
+  .why-item .big { font-size: 2.2rem; margin-bottom: 10px; }
+  .why-item h4 { margin-bottom: 6px; }
+  .why-item p { color: var(--muted); font-size: .95rem; }
+
+  /* Contact */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: start;
+  }
+  .info-box {
+    background: var(--navy); color: #fff; border-radius: 20px; padding: 36px;
+  }
+  .info-box h3 { font-size: 1.4rem; margin-bottom: 14px; }
+  .info-box p, .info-box li { opacity: .85; margin-bottom: 14px; list-style: none; }
+  .info-box ul { padding: 0; margin-top: 18px; }
+  .info-box a { color: var(--gold); font-weight: 700; }
+  form.contact {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px;
+    display: grid; gap: 14px;
+  }
+  .field label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 6px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,184,46,.25);
+  }
+  .field textarea { resize: vertical; min-height: 96px; }
+  .submit {
+    background: var(--navy); color: #fff; border: 0; padding: 14px; border-radius: 10px;
+    font-weight: 700; font: inherit; cursor: pointer; transition: background .2s;
+  }
+  .submit:hover { background: var(--navy-2); }
+  .note { font-size: .85rem; color: var(--muted); }
+
+  footer { background: var(--navy); color: rgba(255,255,255,.7); padding: 36px 0; text-align: center; font-size: .9rem; }
+  footer strong { color: var(--gold); }
+
+  /* Floating WA */
+  .float-wa {
+    position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    background: #25d366; color: #fff; width: 58px; height: 58px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 10px 30px rgba(37,211,102,.4);
+    z-index: 60;
+  }
+
+  /* Listing */
+  .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 36px; }
+  .tab { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 10px 22px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
+  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .list-grid { display: none; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+  .list-grid.show { display: grid; }
+  .listing { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .listing:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(11,31,58,.12); }
+  .thumb { height: 160px; display: grid; place-items: center; font-size: 4rem; background: var(--gold-soft); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .body { padding: 20px; }
+  .badge { display: inline-block; background: var(--navy); color: var(--gold); font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .listing h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .loc, .spec { color: var(--muted); font-size: .88rem; margin-bottom: 4px; }
+  .price { font-weight: 800; color: #c48a00; font-size: 1.15rem; margin: 12px 0; }
+  .wa-link { display: block; text-align: center; background: var(--navy); color: #fff; padding: 10px; border-radius: 10px; font-weight: 700; font-size: .9rem; }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .menu {
+      position: absolute; top: 72px; left: 0; right: 0; background: var(--navy);
+      flex-direction: column; gap: 0; display: none; padding: 8px 0 16px;
+    }
+    .menu.open { display: flex; }
+    .menu li a { display: block; padding: 12px 6%; }
+    .wa-btn { display: none; }
+    .burger { display: block; }
+    .stats { grid-template-columns: 1fr; margin-top: -40px; }
+    .contact-wrap { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">MEDIATOR <span>PALEMBANG</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#property">Property</a></li>
+      <li><a href="#otomotif">Otomotif</a></li>
+      <li><a href="#listing">Listing</a></li>
+      <li><a href="#keunggulan">Keunggulan</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <a href="#kontak" class="wa-btn">Konsultasi Gratis</a>
+    <button class="burger" id="burger" aria-label="Buka menu">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="container">
+      <span class="tag">Mediator Terpercaya di Palembang</span>
+      <h1>Partner Terbaik untuk <span>Properti</span> & <span>Otomotif</span> Anda</h1>
+      <p>Jual, beli, dan sewa rumah, tanah, mobil, hingga kendaraan dengan proses yang aman, transparan, dan dibantu tim berpengalaman.</p>
+      <div class="btn-row">
+        <a href="#property" class="btn btn-primary">Jelajahi Layanan</a>
+        <a href="#kontak" class="btn btn-ghost">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container stats">
+    <div class="stat"><strong></strong><small>Transaksi Berhasil</small></div>
+    <div class="stat"><strong></strong><small>Palembang</small></div>
+    <div class="stat"><strong>100%</strong><small>Pendampingan Legalitas</small></div>
+  </div>
+
+  <section id="property">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Properti</div>
+        <h2>Solusi Lengkap Kebutuhan Properti</h2>
+        <p>Dari rumah impian hingga investasi tanah, kami bantu setiap langkahnya.</p>
+      </div>
+
+      <div class="group-title"><i>&#127968;</i> Layanan Properti</div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">&#128176;</div>
+          <h3>Jual Property</h3>
+          <p>Pasarkan rumah, ruko, atau tanah Anda ke calon pembeli yang tepat dengan harga pasar terbaik.</p>
+          <span class="more">Pasang iklan &rarr;</span>
+        </div>
+        <div class="card">
+          <div class="icon">&#128269;</div>
+          <h3>Cari Property</h3>
+          <p>Temukan rumah, ruko, atau tanah sesuai lokasi, budget, dan kebutuhan keluarga Anda.</p>
+          <span class="more">Lihat pilihan &rarr;</span>
+        </div>
+        <div class="card">
+          <div class="icon">&#128273;</div>
+          <h3>Sewa Properti</h3>
+          <p>Sewa rumah, apartemen, atau ruko jangka pendek maupun panjang dengan kontrak yang jelas.</p>
+          <span class="more">Cari sewa &rarr;</span>
+        </div>
+        <div class="card">
+          <div class="icon">&#127751;</div>
+          <h3>Cari Perumahan</h3>
+          <p>Bandingkan berbagai cluster dan perumahan baru di Palembang beserta fasilitas dan skemanya.</p>
+          <span class="more">Telusuri perumahan &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="otomotif" style="padding-top:0">
+    <div class="container">
+      <div class="group-title"><i>&#128663;</i> Layanan Otomotif</div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">&#128663;</div>
+          <h3>Cari Mobil</h3>
+          <p>Mobil baru maupun bekas bergaransi dengan pengecekan kondisi dan dokumen yang lengkap.</p>
+          <span class="more">Lihat stok &rarr;</span>
+        </div>
+        <div class="card">
+          <div class="icon">&#128181;</div>
+          <h3>Jual Kendaraan</h3>
+          <p>Jual mobil atau motor Anda dengan penilaian harga yang adil dan proses yang cepat.</p>
+          <span class="more">Jual sekarang &rarr;</span>
+        </div>
+        <div class="card">
+          <div class="icon">&#128098;</div>
+          <h3>Sewa Kendaraan</h3>
+          <p>Sewa mobil harian, mingguan, atau bulanan untuk keperluan pribadi maupun usaha.</p>
+          <span class="more">Lihat armada &rarr;</span>
+        </div>
+        <div class="card">
+          <div class="icon">&#128180;</div>
+          <h3>Dana Tunai</h3>
+          <p>Butuh dana cepat? Kami bantu mencari opsi pendanaan tunai dengan syarat yang jelas dan sesuai kemampuan Anda.</p>
+          <span class="more">Ajukan konsultasi &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="listing" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Daftar Pilihan</div>
+        <h2>Listing Terbaru</h2>
+        <p>Pilih kategori untuk melihat properti atau kendaraan yang tersedia.</p>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="properti">Properti</button>
+        <button class="tab" data-tab="kendaraan">Kendaraan</button>
+      </div>
+      <div class="list-grid show" id="list-properti"></div>
+      <div class="list-grid" id="list-kendaraan"></div>
+    </div>
+  </section>
+
+  <section class="why" id="keunggulan">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Keunggulan Kami</div>
+        <h2>Mengapa Memilih MEDIATOR PALEMBANG?</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><div class="big">&#128737;&#65039;</div><h4>Aman & Legal</h4><p>Pengecekan dokumen dan legalitas di setiap transaksi.</p></div>
+        <div class="why-item"><div class="big">&#9889;</div><h4>Proses Cepat</h4><p>Tim kami siap membantu dari survei hingga akad.</p></div>
+        <div class="why-item"><div class="big">&#129309;</div><h4>Mediator Netral</h4><p>Kami menjembatani kedua pihak dengan adil dan transparan.</p></div>
+        <div class="why-item"><div class="big">&#128172;</div><h4>Konsultasi Gratis</h4><p>Ceritakan kebutuhan Anda, kami beri rekomendasi terbaik.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="container contact-wrap">
+      <div class="info-box">
+        <h3>Hubungi MEDIATOR PALEMBANG</h3>
+        <p>Konsultasikan kebutuhan properti atau kendaraan Anda bersama tim kami.</p>
+        <ul>
+          <li>&#128205; Palembang, Sumatera Selatan</li>
+          <li>&#128222; <a href="tel:"+65274740304>+6285274740304</a></li>
+          <li>&#128172; <a href="https://wa.me/6285274740304">WhatsApp Kami</a></li>
+          <li>&#9993;&#65039; <a href="mailinfo@mediatorpalembang.com">info@mediatorpalembang.com</a></li>
+          <li>&#128339; Senin - Sabtu, 08.00 - 17.00 WIB</li>
+        </ul>
+      </div>
+
+      <form class="contact" id="contactForm">
+        <div class="field">
+          <label for="nama">Nama Lengkap</label>
+          <input id="nama" type="text" placeholder=" " required>
+        </div>
+        <div class="field">
+          <label for="telp">Nomor WhatsApp</label>
+          <input id="telp" type="tel" placeholder=" " required>
+        </div>
+        <div class="field">
+          <label for="layanan">Layanan yang Dibutuhkan</label>
+          <select id="layanan">
+            <option>Jual Property</option>
+            <option>Cari Property</option>
+            <option>Sewa Properti</option>
+            <option>Cari Perumahan</option>
+            <option>Cari Mobil</option>
+            <option>Jual Mobil</option>
+            <option>Sewa Mobil</option>
+            <option>Dana Tunai</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" placeholder="Ceritakan kebutuhan Anda..."></textarea>
+        </div>
+        <button type="submit" class="submit">Kirim Permintaan</button>
+        <p class="note" id="thanks"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>MEDIATOR PALEMBANG</strong> &middot; Property & Otomotif</p>
+    <p>&copy; 2026 MEDIATOR PALEMBANG</p>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/6200000000000" aria-label="WhatsApp">&#128172;</a>
+
+<script>
+  /* ==========================================
+     DATA LISTING - EDIT DI SINI
+     - judul   : nama properti / kendaraan
+     - jenis   : "Jual" atau "Sewa"
+     - harga   : teks harga bebas, misal "Rp 950 jt"
+     - lokasi  : lokasi singkat
+     - spek    : detail singkat (luas, kamar, tahun, km, dll)
+     - gambar  : emoji (misal "🏡") ATAU link gambar https://...
+     Tambah item baru dengan menyalin satu baris lalu ubah isinya.
+     Data di bawah ini hanya CONTOH, ganti dengan data asli Anda.
+     ========================================== */
+  const PROPERTI = [
+    { judul: "Rumah 2 Lantai Dekat Pusat Kota", jenis: "Jual", harga: "Rp 950 jt", lokasi: "Kalidoni, Palembang", spek: "LT 120 m² · LB 150 m² · 4 KT · 3 KM", gambar: "🏡" },
+    { judul: "Ruko Strategis di Jalan Utama", jenis: "Sewa", harga: "Rp 35 jt / tahun", lokasi: "Sukarami, Palembang", spek: "LT 80 m² · 2 Lantai", gambar: "🏬" },
+    { judul: "Tanah Kavling Siap Bangun", jenis: "Jual", harga: "Rp 450 jt", lokasi: "Kertapati, Palembang", spek: "LT 200 m² · SHM", gambar: "🌳" },
+    { judul: "Apartemen Studio Furnished", jenis: "Sewa", harga: "Rp 3 jt / bulan", lokasi: "Ilir Barat, Palembang", spek: "LB 28 m² · 1 KT", gambar: "🏢" }
+  ];
+
+  const KENDARAAN = [
+    { judul: "Toyota Avanza 1.3 G", jenis: "Jual", harga: "Rp 185 jt", lokasi: "Palembang", spek: "Tahun 2019 · 45.000 km · Manual", gambar: "🚗" },
+    { judul: "Honda Brio Satya E", jenis: "Jual", harga: "Rp 150 jt", lokasi: "Palembang", spek: "Tahun 2020 · 30.000 km · Matic", gambar: "🚙" },
+    { judul: "Mitsubishi Xpander", jenis: "Sewa", harga: "Rp 450 rb / hari", lokasi: "Palembang", spek: "Tahun 2022 · Matic · 7 Seat", gambar: "🚐" },
+    { judul: "Yamaha NMAX", jenis: "Sewa", harga: "Rp 80 rb / hari", lokasi: "Palembang", spek: "Tahun 2023 · Matic", gambar: "🛵" }
+  ];
+
+  function renderList(elId, data) {
+    document.getElementById(elId).innerHTML = data.map(d => `
+      <article class="listing">
+        <div class="thumb">${d.gambar.startsWith('http') ? `<img src="${d.gambar}" alt="${d.judul}">` : d.gambar}</div>
+        <div class="body">
+          <span class="badge">${d.jenis}</span>
+          <h3>${d.judul}</h3>
+          <p class="loc">📍 ${d.lokasi}</p>
+          <p class="spec">${d.spek}</p>
+          <div class="price">${d.harga}</div>
+          <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/6200000000000?text=${encodeURIComponent('Halo, saya tertarik dengan: ' + d.judul)}">Tanya via WhatsApp</a>
+        </div>
+      </article>`).join('');
+  }
+  renderList('list-properti', PROPERTI);
+  renderList('list-kendaraan', KENDARAAN);
+
+  document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('list-properti').classList.toggle('show', btn.dataset.tab === 'properti');
+    document.getElementById('list-kendaraan').classList.toggle('show', btn.dataset.tab === 'kendaraan');
+  }));
+
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nama = document.getElementById('nama').value.trim();
+    const layanan = document.getElementById('layanan').value;
+    document.getElementById('thanks').textContent =
+      'Terima kasih, ' + nama + '! Permintaan layanan "' + layanan + '" sudah kami terima. Tim kami akan menghubungi Anda segera.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
